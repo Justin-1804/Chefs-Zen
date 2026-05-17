@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Adenaike Victor">
+  <meta name="description" content="Explore the key ingredients of West African cuisine — oils, spices, grains, proteins, and more.">
+  <meta name="theme-color" content="#061f18">
+  <title>Ingredients — Chefs Zen</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ing-hero-stats { display:flex; gap:2.5rem; justify-content:center; margin-top:2rem; flex-wrap:wrap; }
+    .ing-stat { text-align:center; }
+    .ing-stat-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--gold); display:block; }
+    .ing-stat-label { font-size:0.8rem; color:rgba(255,255,255,0.45); letter-spacing:0.05em; }
+
+    .filter-bar { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+    .filter-btn { padding:0.45rem 1.1rem; border-radius:20px; border:1px solid var(--border); background:var(--warm-white); font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:500; color:var(--text-mid); cursor:pointer; transition:var(--transition); }
+    .filter-btn:hover, .filter-btn.active { background:var(--forest-dark); color:#fff; border-color:var(--forest-dark); }
+
+    .cat-header { display:flex; align-items:center; gap:1rem; margin:3.5rem 0 1.5rem; }
+    .cat-icon { width:42px; height:42px; background:rgba(10,61,46,0.08); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.25rem; flex-shrink:0; }
+    .cat-header h2 { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--forest-dark); margin:0; }
+    .cat-header p { font-size:0.875rem; color:var(--text-muted); margin:0; }
+    .cat-divider { flex:1; height:1px; background:var(--border); }
+
+    .ing-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1rem; margin-bottom:0.5rem; }
+
+    .ingredient-card { background:var(--warm-white); border:1px solid var(--border); border-radius:16px; padding:1.25rem 1.5rem; display:flex; gap:1rem; align-items:flex-start; transition:var(--transition); }
+    .ingredient-card:hover { box-shadow:var(--card-shadow); border-color:rgba(10,61,46,0.2); transform:translateY(-2px); }
+    .ingredient-icon { width:44px; height:44px; background:rgba(10,61,46,0.07); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+    .ingredient-card h3 { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--forest-dark); margin-bottom:2px; }
+    .ingredient-card .meta { font-size:0.775rem; color:var(--gold); font-weight:500; margin-bottom:0.35rem; display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; }
+    .ing-tag { display:inline-block; font-size:0.68rem; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; color:var(--forest-mid); background:rgba(10,61,46,0.07); padding:1px 7px; border-radius:3px; }
+    .ingredient-card p { font-size:0.875rem; color:var(--text-muted); line-height:1.65; margin-top:0.35rem; }
+
+    .ing-featured { background:var(--forest-dark); border-radius:16px; padding:2rem 2.5rem; display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; margin-bottom:1rem; }
+    .ing-featured h3 { font-family:'Playfair Display',serif; font-size:1.6rem; color:#fff; margin-bottom:0.5rem; }
+    .ing-featured .meta { color:var(--gold); font-size:0.8rem; font-weight:500; margin-bottom:0.75rem; }
+    .ing-featured p { color:rgba(255,255,255,0.65); font-size:0.9375rem; line-height:1.75; }
+    .ing-featured-facts { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+    .ing-fact { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:0.85rem 1rem; }
+    .ing-fact-label { font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:4px; }
+    .ing-fact-value { font-size:0.9rem; color:#fff; font-weight:500; }
+
+    .articles-section { background:var(--warm-white); border-top:1px solid var(--border); padding:5rem 2rem; }
+    .articles-inner { max-width:1200px; margin:0 auto; }
+    .articles-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1.5rem; margin-top:3rem; }
+    .article-card { background:var(--cream); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:var(--transition); }
+    .article-card:hover { transform:translateY(-4px); box-shadow:var(--card-shadow); }
+    .article-card-banner { height:6px; }
+    .article-card-body { padding:1.5rem; }
+    .article-card h3 { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--forest-dark); line-height:1.35; margin-bottom:0.6rem; }
+    .article-card p { font-size:0.875rem; color:var(--text-muted); line-height:1.7; margin-bottom:1rem; }
+    .article-meta { display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap; margin-bottom:0.75rem; }
+    .article-tag { font-size:0.68rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:2px 8px; border-radius:3px; }
+    .tag-green { color:var(--forest-mid); background:rgba(10,61,46,0.08); }
+    .tag-gold  { color:#7a5a10; background:rgba(201,151,58,0.12); }
+    .tag-red   { color:#8b2c2c; background:rgba(180,60,60,0.1); }
+    .tag-blue  { color:#1e4a7a; background:rgba(30,74,122,0.08); }
+    .article-read-time { font-size:0.775rem; color:var(--text-muted); }
+
+    .long-article { background:var(--cream); border:1px solid var(--border); border-radius:16px; padding:2.5rem; margin-top:1.5rem; }
+    .long-article h2 { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--forest-dark); margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border); }
+    .long-article h3 { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--forest-dark); margin:1.75rem 0 0.6rem; }
+    .long-article p { font-size:0.9375rem; color:var(--text-mid); line-height:1.85; margin-bottom:1rem; }
+    .long-article ul { list-style:none; padding:0; margin:0.5rem 0 1rem; }
+    .long-article ul li { padding:0.35rem 0 0.35rem 1.25rem; position:relative; font-size:0.9375rem; color:var(--text-mid); line-height:1.65; }
+    .long-article ul li::before { content:''; position:absolute; left:0; top:50%; transform:translateY(-50%); width:5px; height:5px; background:var(--gold); border-radius:50%; }
+    .pull-quote { border-left:3px solid var(--gold); padding:0.75rem 1.5rem; margin:1.5rem 0; background:rgba(201,151,58,0.06); border-radius:0 8px 8px 0; }
+    .pull-quote p { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--forest-dark); font-style:italic; margin:0; line-height:1.6; }
+    .tip-box { background:rgba(10,61,46,0.06); border:1px solid rgba(10,61,46,0.15); border-radius:12px; padding:1.25rem 1.5rem; margin:1.25rem 0; }
+    .tip-box-label { font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--forest-mid); margin-bottom:0.4rem; }
+    .tip-box p { font-size:0.9rem; color:var(--text-mid); margin:0; }
+
+    @media (max-width:768px) {
+      .ing-featured { grid-template-columns:1fr; }
+      .ing-grid { grid-template-columns:1fr; }
+      .articles-grid { grid-template-columns:1fr; }
+      .long-article { padding:1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Chefs Zen <span>West Africa</span></a>
+      <nav id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="chefs.html">Chefs</a>
+        <a href="dishes.html">Dishes</a>
+        <a href="ingredients.html" class="active">Ingredients</a>
+      </nav>
+      <div class="search-box">
+        <span class="search-icon">&#9906;</span>
+        <input type="text" placeholder="Search ingredients...">
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Ingredients</div>
+    <h1>West African Ingredients</h1>
+    <p>The building blocks of bold, authentic, and deeply rooted West African flavour</p>
+    <div class="ing-hero-stats">
+      <div class="ing-stat"><span class="ing-stat-num">30+</span><span class="ing-stat-label">Ingredients covered</span></div>
+      <div class="ing-stat"><span class="ing-stat-num">6</span><span class="ing-stat-label">Categories</span></div>
+      <div class="ing-stat"><span class="ing-stat-num">8</span><span class="ing-stat-label">In-depth articles</span></div>
+    </div>
+  </div>
+
+  <section class="section">
+
+    <div class="filter-bar">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Oils &amp; Fats</button>
+      <button class="filter-btn">Proteins</button>
+      <button class="filter-btn">Grains &amp; Starches</button>
+      <button class="filter-btn">Spices &amp; Seasonings</button>
+      <button class="filter-btn">Vegetables &amp; Leaves</button>
+      <button class="filter-btn">Fruits &amp; Nuts</button>
+    </div>
+
+    <!-- FEATURED -->
+    <div class="ing-featured">
+      <div>
+        <div class="meta">&#11088; Featured Ingredient &nbsp;&middot;&nbsp; Oils &amp; Fats</div>
+        <h3>Palm Oil</h3>
+        <p>Perhaps no single ingredient defines West African cooking more than palm oil. Extracted from the fruit of <em>Elaeis guineensis</em>, this deep red oil has been used for thousands of years across the region. It is the flavour backbone of soups, stews, and sauces — impossible to substitute without losing the soul of the dish.</p>
+      </div>
+      <div class="ing-featured-facts">
+        <div class="ing-fact"><div class="ing-fact-label">Origin</div><div class="ing-fact-value">Gulf of Guinea coast</div></div>
+        <div class="ing-fact"><div class="ing-fact-label">Key nutrient</div><div class="ing-fact-value">Vitamin E &amp; beta-carotene</div></div>
+        <div class="ing-fact"><div class="ing-fact-label">Used in</div><div class="ing-fact-value">Egusi, Banga, Ofe Onugbu</div></div>
+        <div class="ing-fact"><div class="ing-fact-label">Smoke point</div><div class="ing-fact-value">232 &deg;C (450 &deg;F)</div></div>
+      </div>
+    </div>
+
+    <!-- OILS & FATS -->
+    <div class="cat-header">
+      <div class="cat-icon">&#129752;</div>
+      <div><h2>Oils &amp; Fats</h2><p>The flavour foundations of the West African kitchen</p></div>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="ing-grid">
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#129752;</div>
+        <div><h3>Palm Oil</h3><div class="meta">West Africa <span class="ing-tag">Staple</span></div><p>Deep red, rich, and earthy. Used in virtually every savoury West African dish — from soups to rice and stews. Adds colour, body, and a signature flavour no substitute can replicate.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127815;</div>
+        <div><h3>Coconut Oil</h3><div class="meta">Coastal West Africa <span class="ing-tag">Regional</span></div><p>Used primarily in coastal communities of Ghana, Côte d'Ivoire, and Senegal. Adds a mild sweetness to fish stews and rice dishes. Also used in baking traditional coconut confections.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127807;</div>
+        <div><h3>Shea Butter (Ori)</h3><div class="meta">Sahel region <span class="ing-tag">Traditional</span></div><p>Extracted from the shea tree nut, raw shea butter has been used for generations in Northern Nigeria and the Sahel as a cooking fat. It has a subtle, nutty flavour and a very high smoke point ideal for frying.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127834;</div>
+        <div><h3>Groundnut Oil</h3><div class="meta">Pan-West Africa <span class="ing-tag">Common</span></div><p>Pressed from peanuts, this light, neutral oil is widely used for frying across the region. It is the base of Senegalese Thieboudienne and many Ghanaian sauces, prized for its high smoke point.</p></div>
+      </div>
+    </div>
+
+    <!-- PROTEINS -->
+    <div class="cat-header">
+      <div class="cat-icon">&#127961;</div>
+      <div><h2>Proteins &amp; Dried Seafood</h2><p>Depth, umami, and sustenance</p></div>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="ing-grid">
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127814;</div>
+        <div><h3>Crayfish (Dried Shrimp)</h3><div class="meta">West African coastlines <span class="ing-tag">Umami</span></div><p>Sun-dried and ground whole shrimp that act as a flavour amplifier in soups and stews. Their pungent, briny depth transforms a pot of Egusi or Okra soup. A tiny amount goes a very long way.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#129424;</div>
+        <div><h3>Stockfish (Okporoko)</h3><div class="meta">Imported from Norway <span class="ing-tag">Premium</span></div><p>Air-dried, unsalted cod traded in West Africa for centuries. When rehydrated and cooked, it imparts a deeply savoury richness to soups. A prized ingredient in Igbo cuisine.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#129421;</div>
+        <div><h3>Smoked Fish (Eja Abo)</h3><div class="meta">Pan-West Africa <span class="ing-tag">Smoky</span></div><p>Catfish, mackerel, or tilapia smoked over wood fires. Added whole or flaked into soups, delivering intense smokiness that underpins the flavour of many traditional dishes.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#129385;</div>
+        <div><h3>Locust Beans (Iru / Dawadawa)</h3><div class="meta">Sub-Saharan Africa <span class="ing-tag">Fermented</span></div><p>Fermented seeds of the African locust bean tree. Pungent and intensely savoury — a tiny pinch deepens an entire pot. Used widely in soups, sauces, and rice dishes.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127831;</div>
+        <div><h3>Egusi (Melon Seeds)</h3><div class="meta">Nigeria &amp; beyond <span class="ing-tag">Thickener</span></div><p>Dried and ground seeds of the egusi melon. Used as both a thickening agent and a protein source in Egusi soup. Nutty, rich, and high in healthy fats and protein.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#129482;</div>
+        <div><h3>Snails (Igbin)</h3><div class="meta">Southern Nigeria &amp; Ghana <span class="ing-tag">Delicacy</span></div><p>Giant African land snails, considered a delicacy in many West African cultures. Chewy and mild in flavour, they absorb the richness of the soups they are cooked in.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127807;</div>
+        <div><h3>Ogiri</h3><div class="meta">Eastern Nigeria <span class="ing-tag">Fermented</span></div><p>A paste made from fermented melon seeds or castor beans, with an extremely pungent smell and rich umami flavour. Essential in southeastern Nigerian soups for deep complexity.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127835;</div>
+        <div><h3>Ponmo (Cow Skin)</h3><div class="meta">Nigeria <span class="ing-tag">Texture</span></div><p>Processed cowhide that has been cleaned, boiled, and smoked. Adds a chewy, gelatinous texture to soups and stews. Loved for its neutral flavour and its ability to absorb the richness of sauces.</p></div>
+      </div>
+    </div>
+
+    <!-- GRAINS & STARCHES -->
+    <div class="cat-header">
+      <div class="cat-icon">&#127805;</div>
+      <div><h2>Grains, Starches &amp; Tubers</h2><p>The carbohydrate backbone of every West African table</p></div>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="ing-grid">
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127837;</div>
+        <div><h3>Yam</h3><div class="meta">West Africa <span class="ing-tag">Staple</span></div><p>The king of West African starches. Boiled, fried, pounded, or roasted, yam appears at almost every major meal and celebration. The Yam Festival (Iri Ji) is one of the most important cultural events in Igboland.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127807;</div>
+        <div><h3>Cassava</h3><div class="meta">Pan-West Africa <span class="ing-tag">Versatile</span></div><p>Processed into garri (fermented granules), fufu, or tapioca, cassava is one of the most versatile crops in West Africa. Garri alone has countless uses — soaked in cold water, fried, or as a porridge.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127859;</div>
+        <div><h3>Rice</h3><div class="meta">Pan-West Africa <span class="ing-tag">Essential</span></div><p>Long-grain parboiled rice is the foundation of Jollof, fried rice, and coconut rice. The famous Jollof Rice debates between Nigeria, Ghana, and Senegal are testament to how central — and contested — rice is to the region's identity.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127806;</div>
+        <div><h3>Plantain</h3><div class="meta">Tropical West Africa <span class="ing-tag">Sweet &amp; Savoury</span></div><p>Eaten at every stage of ripeness. Green plantain is fried into kelewele; yellow into sweet dodo; overripe is mashed into porridge. An indispensable side dish across the region.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127758;</div>
+        <div><h3>Millet &amp; Sorghum</h3><div class="meta">Sahel &amp; Northern regions <span class="ing-tag">Ancient grain</span></div><p>Staple grains of the Sahel, used to make porridges (tuwo), fermented drinks (kunu), and flatbreads. Drought-resistant and highly nutritious, they have sustained arid northern West Africa for millennia.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127805;</div>
+        <div><h3>Corn (Maize)</h3><div class="meta">Pan-West Africa <span class="ing-tag">Widely used</span></div><p>Ground into cornmeal for ogi (pap), tuwo masara, and kenkey. Also roasted whole as street food. Fermented corn pap (akamu) is a beloved breakfast across Nigeria.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#129490;</div>
+        <div><h3>Cocoyam (Taro)</h3><div class="meta">Southern West Africa <span class="ing-tag">Thickener</span></div><p>Used as a food source and as a thickening agent for soups. In Cameroon and Eastern Nigeria, cocoyam is pounded into a sticky paste to thicken bitterleaf soup.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127822;</div>
+        <div><h3>Breadfruit</h3><div class="meta">Coastal West Africa <span class="ing-tag">Seasonal</span></div><p>A large, starchy fruit used as a vegetable when unripe — boiled, roasted, or fried. Common in Sierra Leone and Ghana, where it is cooked into hearty stews or eaten as a substitute for yam.</p></div>
+      </div>
+    </div>
+
+    <!-- SPICES & SEASONINGS -->
+    <div class="cat-header">
+      <div class="cat-icon">&#127798;</div>
+      <div><h2>Spices &amp; Seasonings</h2><p>The soul and fire of West African cooking</p></div>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="ing-grid">
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127798;</div>
+        <div><h3>Scotch Bonnet Pepper</h3><div class="meta">Africa &amp; Caribbean <span class="ing-tag">Hot</span></div><p>The definitive chilli of West African cooking. Fruity, floral, and intensely hot — rated 100,000–350,000 on the Scoville scale. No stew, Jollof, or pepper soup is complete without it.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#129367;</div>
+        <div><h3>Ehuru (African Nutmeg)</h3><div class="meta">Southern Nigeria <span class="ing-tag">Aromatic</span></div><p>A seed with a flavour profile similar to nutmeg but earthier and more complex. Essential in Ofe Onugbu (bitter leaf soup). Toasted before use to unlock its deep, aromatic oils.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127807;</div>
+        <div><h3>Uziza Seeds &amp; Leaves</h3><div class="meta">Southeast Nigeria <span class="ing-tag">Peppery</span></div><p>Both seeds and leaves are used in cooking. The seeds are ground into a hot, peppery spice. The leaves add a distinctive bitter, spicy note to Ofe Owerri and Pepper soup.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#129461;</div>
+        <div><h3>Suya Spice (Yaji)</h3><div class="meta">Northern Nigeria <span class="ing-tag">Spice blend</span></div><p>A complex spice rub made from ground peanuts, ginger, paprika, garlic, and other spices. Used to coat Suya meat before grilling. Every Northern Nigerian chef guards their personal yaji recipe closely.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127800;</div>
+        <div><h3>Selim Pepper (Grains of Selim)</h3><div class="meta">West &amp; Central Africa <span class="ing-tag">Aromatic</span></div><p>A woody spice pod used as a pepper substitute and flavouring agent. It has a smoky, earthy flavour with hints of eucalyptus. Common in pepper soup and spiced porridges.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127802;</div>
+        <div><h3>Grains of Paradise (Atare)</h3><div class="meta">West Africa <span class="ing-tag">Historic spice</span></div><p>Once so prized it gave the West African coast its name — the Grain Coast. Peppery heat with notes of cardamom and ginger. Used in soups, stews, and traditional medicinal preparations.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127799;</div>
+        <div><h3>Cameroon Pepper</h3><div class="meta">Cameroon &amp; Nigeria <span class="ing-tag">Smoky heat</span></div><p>Sun-dried and smoked African bird's eye chilli, ground into a coarse powder. A distinctive smoky heat differs from fresh Scotch bonnet. Widely used in pepper soups and dry spice rubs.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127807;</div>
+        <div><h3>Uda Pod (Negro Pepper)</h3><div class="meta">West &amp; Central Africa <span class="ing-tag">Warming</span></div><p>Dark, dried seed pods with a warm, slightly bitter, and resinous flavour. A key spice in Pepper soup blends and postpartum recovery meals. Also used in traditional medicine across the region.</p></div>
+      </div>
+    </div>
+
+    <!-- VEGETABLES & LEAVES -->
+    <div class="cat-header">
+      <div class="cat-icon">&#127793;</div>
+      <div><h2>Vegetables &amp; Leaves</h2><p>Colour, nutrients, and character in every pot</p></div>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="ing-grid">
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127793;</div>
+        <div><h3>Bitterleaf (Onugbu)</h3><div class="meta">Nigeria &amp; Cameroon <span class="ing-tag">Bitter</span></div><p>This leaf's pronounced bitterness is tamed by washing and squeezing before cooking. It defines Ofe Onugbu (bitter leaf soup) and adds a complex, slightly medicinal depth that cannot be substituted.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127807;</div>
+        <div><h3>Ugu (Fluted Pumpkin Leaves)</h3><div class="meta">Southern Nigeria <span class="ing-tag">Mild</span></div><p>Mildly flavoured dark green leaves used in Egusi soup and Edikaikong. Iron-rich and highly nutritious. The seeds of the pumpkin are also eaten roasted.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127805;</div>
+        <div><h3>Okra</h3><div class="meta">Pan-West Africa <span class="ing-tag">Thickener</span></div><p>A mucilaginous pod that creates the "draw" texture beloved in Okra soup. Its slippery quality is a deliberate and celebrated feature, not a flaw — essential for achieving the correct consistency.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127823;</div>
+        <div><h3>Tomatoes</h3><div class="meta">Pan-West Africa <span class="ing-tag">Base</span></div><p>Blended fresh tomatoes form the base sauce of Jollof rice, stews, and countless dishes. Combined with Scotch bonnet and onion, this trio — blended and fried in oil — is the foundational sauce of West African cooking.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127848;</div>
+        <div><h3>African Garden Egg</h3><div class="meta">West Africa <span class="ing-tag">Bitter-sweet</span></div><p>Small, white or purple eggplant varieties used raw with peanut sauce, roasted in stews, or cooked into sauces. Garden egg stew is a popular Yoruba dish. Bitterness mellows significantly with cooking.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127793;</div>
+        <div><h3>Water Leaves (Talinum)</h3><div class="meta">Nigeria <span class="ing-tag">Succulent</span></div><p>Soft, water-rich leaves used in Edikaikong soup alongside ugu. They break down quickly during cooking, adding body and a mild texture. Rich in vitamins A and C.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#129382;</div>
+        <div><h3>Moringa Leaves (Ewe Igbale)</h3><div class="meta">Sub-Saharan Africa <span class="ing-tag">Superfood</span></div><p>Increasingly celebrated globally as a superfood, moringa leaves have been used in West African soups and sauces for generations. Rich in iron, calcium, and protein, with a mild, slightly peppery flavour.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127807;</div>
+        <div><h3>Scent Leaves (Efirin / Nchuawun)</h3><div class="meta">Nigeria <span class="ing-tag">Aromatic</span></div><p>A strongly aromatic basil-like herb used in soups, sauces, and pepper soups. It wilts quickly and is usually added right at the end of cooking to preserve its fragrance and bright, herbal flavour.</p></div>
+      </div>
+    </div>
+
+    <!-- FRUITS & NUTS -->
+    <div class="cat-header">
+      <div class="cat-icon">&#127815;</div>
+      <div><h2>Fruits &amp; Nuts</h2><p>Sweetness, texture, and healthy fats</p></div>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="ing-grid">
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#129372;</div>
+        <div><h3>Groundnuts (Peanuts)</h3><div class="meta">Pan-West Africa <span class="ing-tag">Protein-rich</span></div><p>Ground into paste for groundnut soup, used as the base of Suya spice, pressed for oil, or eaten roasted as a snack. Groundnuts are deeply woven into the fabric of West African food culture.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127815;</div>
+        <div><h3>Coconut</h3><div class="meta">Coastal regions <span class="ing-tag">Tropical</span></div><p>Fresh coconut is grated into rice dishes, pressed for milk used in coastal stews, and used in confections. Ghanaian coconut rice and Senegalese thiakry are beloved examples of coconut's role in West African cuisine.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127826;</div>
+        <div><h3>Tamarind</h3><div class="meta">Sahel region <span class="ing-tag">Sour</span></div><p>The pod of the tamarind tree provides a sharp, fruity sourness used in chutneys, drinks, and sauces. Particularly common in Senegalese and Malian cooking as a souring agent and base for drinks.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127808;</div>
+        <div><h3>Baobab Fruit (Soursop)</h3><div class="meta">Sahel &amp; savanna <span class="ing-tag">Superfood</span></div><p>The chalky powder inside the baobab pod is extraordinarily rich in vitamin C — more than oranges. Dissolved in water to make refreshing drinks or used to add tartness to sauces and porridges.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127828;</div>
+        <div><h3>Ogbono (Bush Mango Seeds)</h3><div class="meta">Central &amp; West Africa <span class="ing-tag">Thickener</span></div><p>Ground seeds of the African wild mango used as a thickening agent in Ogbono soup. When added to boiling water, they create a rich, viscous draw soup. High in fat and fibre, with a mild, nutty flavour.</p></div>
+      </div>
+      <div class="ingredient-card">
+        <div class="ingredient-icon">&#127823;</div>
+        <div><h3>Tiger Nuts (Ofio)</h3><div class="meta">West Africa <span class="ing-tag">Sweet snack</span></div><p>Small, wrinkled tubers with a sweet, nutty flavour eaten raw as a snack or pressed into a creamy plant-based milk called kunu aya. A popular street food, particularly in northern Nigeria.</p></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ARTICLES SECTION -->
+  <div class="articles-section">
+    <div class="articles-inner">
+      <div class="section-header">
+        <div class="section-label">Editorial</div>
+        <h2>Articles &amp; Deep Dives</h2>
+        <p>Learn the stories, science, and culture behind West African ingredients.</p>
+      </div>
+
+      <div class="articles-grid">
+        <div class="article-card">
+          <div class="article-card-banner" style="background:linear-gradient(to right,#0a3d2e,#145c44);"></div>
+          <div class="article-card-body">
+            <div class="article-meta"><span class="article-tag tag-green">Oils</span><span class="article-read-time">5 min read</span></div>
+            <h3>The Science of Palm Oil: Why It Makes West African Food Taste the Way It Does</h3>
+            <p>Palm oil's unique fatty acid composition, red colour, and high smoke point make it irreplaceable. We explore the chemistry behind the flavour.</p>
+            <a href="#article-palm-oil" class="card-link">Read article</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-card-banner" style="background:linear-gradient(to right,#c9973a,#e8c06a);"></div>
+          <div class="article-card-body">
+            <div class="article-meta"><span class="article-tag tag-gold">Fermentation</span><span class="article-read-time">6 min read</span></div>
+            <h3>Fermented Flavours: Iru, Ogiri, and the West African Umami Tradition</h3>
+            <p>Long before umami had a name, West African cooks were fermenting seeds and beans to create extraordinary depth of flavour. Here is how they did it.</p>
+            <a href="#article-fermented" class="card-link">Read article</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-card-banner" style="background:linear-gradient(to right,#8b2c2c,#c44444);"></div>
+          <div class="article-card-body">
+            <div class="article-meta"><span class="article-tag tag-red">Spices</span><span class="article-read-time">4 min read</span></div>
+            <h3>Fire and Flavour: A Guide to West African Peppers and Chillies</h3>
+            <p>From Scotch bonnet to Cameroon pepper, West Africa has its own rich vocabulary of heat. Learn to tell them apart and use each one wisely.</p>
+            <a href="#article-peppers" class="card-link">Read article</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-card-banner" style="background:linear-gradient(to right,#1e4a7a,#2b6cb0);"></div>
+          <div class="article-card-body">
+            <div class="article-meta"><span class="article-tag tag-blue">History</span><span class="article-read-time">7 min read</span></div>
+            <h3>Grains of Paradise: The Spice That Put West Africa on the Map</h3>
+            <p>Before black pepper dominated global trade, European merchants sailed to the West African coast specifically for atare. The forgotten history of a remarkable spice.</p>
+            <a href="#article-grains" class="card-link">Read article</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-card-banner" style="background:linear-gradient(to right,#2d6a4f,#52b788);"></div>
+          <div class="article-card-body">
+            <div class="article-meta"><span class="article-tag tag-green">Vegetables</span><span class="article-read-time">5 min read</span></div>
+            <h3>Green and Bitter: Why Bitterleaf Is One of Africa's Most Underrated Ingredients</h3>
+            <p>Bitterleaf's sharp, acquired taste is the cornerstone of some of West Africa's greatest soups. Here is how to prepare it and why the bitterness is the point.</p>
+            <a href="#article-bitterleaf" class="card-link">Read article</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-card-banner" style="background:linear-gradient(to right,#c9973a,#7a5210);"></div>
+          <div class="article-card-body">
+            <div class="article-meta"><span class="article-tag tag-gold">Staples</span><span class="article-read-time">6 min read</span></div>
+            <h3>The Yam and the Culture: Why This Tuber Is So Much More Than Food</h3>
+            <p>In Igbo culture, yam is wealth, status, and celebration. The Yam Festival (Iri Ji) is one of the most important events of the year. We explore why.</p>
+            <a href="#article-yam" class="card-link">Read article</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-card-banner" style="background:linear-gradient(to right,#145c44,#0a3d2e);"></div>
+          <div class="article-card-body">
+            <div class="article-meta"><span class="article-tag tag-green">Nutrition</span><span class="article-read-time">4 min read</span></div>
+            <h3>Nutritional Powerhouses: The Health Benefits Hidden in Traditional West African Ingredients</h3>
+            <p>Egusi, baobab, tiger nuts, and moringa are gaining global superfood status. West African cooks have known about their power for centuries.</p>
+            <a href="#article-nutrition" class="card-link">Read article</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-card-banner" style="background:linear-gradient(to right,#1e4a7a,#145c44);"></div>
+          <div class="article-card-body">
+            <div class="article-meta"><span class="article-tag tag-blue">Pantry Guide</span><span class="article-read-time">8 min read</span></div>
+            <h3>Building a West African Pantry: The 15 Ingredients You Should Always Have</h3>
+            <p>A practical guide for home cooks. Stock these 15 ingredients and you will be able to cook dozens of authentic West African dishes at a moment's notice.</p>
+            <a href="#article-pantry" class="card-link">Read article</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Long-form: Palm Oil -->
+      <div class="long-article" id="article-palm-oil">
+        <h2>The Science of Palm Oil: Why It Makes West African Food Taste the Way It Does</h2>
+        <p>Walk into any West African kitchen and the first thing you will notice is the colour. That deep, amber-red hue coating the back of a spoon, staining the sides of a pot — this is palm oil, and it is the single most defining ingredient in the West African culinary canon.</p>
+        <div class="pull-quote"><p>"Palm oil doesn't just flavour food — it colours it, textures it, and carries the fat-soluble spices and aromatics that give West African soups their extraordinary complexity."</p></div>
+        <h3>What Is Palm Oil?</h3>
+        <p>Palm oil is extracted from the fleshy mesocarp of the fruit of the oil palm tree (<em>Elaeis guineensis</em>), native to the tropical forests of West and Central Africa. Unlike olive oil or groundnut oil, palm oil comes from the outer layer of the fruit itself, giving it a distinctive red colour from its extremely high concentration of beta-carotene — far higher than even carrots.</p>
+        <h3>Why the Flavour Is Irreplaceable</h3>
+        <p>Palm oil is roughly half saturated fat and half unsaturated fat. This balance gives it a very high smoke point of around 232°C (450°F), making it ideal for the extended frying central to West African cooking — the long "frying down" of tomato and pepper sauce that forms the base of so many dishes. This process, where the raw, acidic tomato mixture is cooked in palm oil until the oil separates back to the surface, is where much of the flavour of a dish is developed.</p>
+        <div class="tip-box">
+          <div class="tip-box-label">Chef's tip</div>
+          <p>Always look for "raw" or "unrefined" red palm oil for cooking West African dishes. Refined palm oil has been bleached and deodorised, removing the beta-carotene, flavour compounds, and nutritional benefits that make it special.</p>
+        </div>
+        <h3>Nutritional Profile</h3>
+        <p>Consumed in its unrefined state, palm oil is genuinely nutritious. It is one of the richest natural sources of tocotrienols — a potent form of Vitamin E — as well as CoQ10 and beta-carotene. Traditional West African diets consumed palm oil in moderation as part of a varied, whole-food diet, a context in which its nutritional contribution is decidedly positive.</p>
+      </div>
+
+      <!-- Long-form: Fermented -->
+      <div class="long-article" id="article-fermented">
+        <h2>Fermented Flavours: Iru, Ogiri, and the West African Umami Tradition</h2>
+        <p>The concept of umami — the fifth taste, that deep, savoury, mouth-coating richness — has captivated Western food culture for decades. But West African cooks have been achieving this effect for thousands of years through an ancient and sophisticated tradition of fermentation, producing condiments of extraordinary complexity that remain unknown to most of the world outside the continent.</p>
+        <h3>Iru (Locust Beans)</h3>
+        <p>Iru is produced by fermenting the seeds of the African locust bean tree (<em>Parkia biglobosa</em>). The beans are boiled, dehusked, and then left to ferment for two to three days in a warm environment. During this process, Bacillus subtilis bacteria break down the proteins in the seeds into glutamates — the same compounds responsible for umami in soy sauce and aged cheeses — creating an intensely pungent, savoury condiment.</p>
+        <p>A small ball of iru, no larger than a walnut, can season an entire pot of soup. Its smell is powerful enough to be off-putting to the uninitiated, but once cooked into a dish, it dissolves into a layer of background richness that is impossible to replicate without it.</p>
+        <div class="tip-box">
+          <div class="tip-box-label">Did you know?</div>
+          <p>Iru is nutritionally remarkable — fermentation significantly increases the bioavailability of the protein and minerals in the locust beans, as well as producing B vitamins not present in the unfermented seed.</p>
+        </div>
+        <h3>Ogiri — The Eastern Equivalent</h3>
+        <p>In southeastern Nigeria and neighbouring regions, ogiri serves a similar function to iru but is made from different base ingredients — most commonly castor beans or melon seeds — and has an even more intense, cheese-like flavour. It is essential in soups from the Igbo and Efik culinary traditions, particularly Ofe Onugbu and Edikaikong.</p>
+        <h3>Why Fermentation Matters</h3>
+        <p>West African fermentation traditions represent one of the world's great culinary legacies — as sophisticated and diverse as the koji fermentation of Japan or the cheese-making traditions of Europe. They evolved not just for flavour but as practical preservation methods in tropical climates, and as a way of maximising the nutritional value of relatively simple ingredients.</p>
+      </div>
+
+      <!-- Long-form: Peppers -->
+      <div class="long-article" id="article-peppers">
+        <h2>Fire and Flavour: A Guide to West African Peppers and Chillies</h2>
+        <p>Heat in West African cooking is not a single note — it is a rich chord. Different pepper varieties contribute not just varying levels of heat but fundamentally different flavour profiles, and understanding the distinctions between them is one of the most important steps in mastering the cuisine.</p>
+        <h3>Scotch Bonnet</h3>
+        <p>The undisputed star of the West African pepper family. Rating 100,000 to 350,000 on the Scoville scale, Scotch bonnet is intensely hot, but what sets it apart is its fruity, almost apricot-like flavour. This is why it cannot simply be swapped for a generic hot chilli — you would get the heat but lose the character that makes West African food taste the way it does.</p>
+        <div class="tip-box">
+          <div class="tip-box-label">Handling tip</div>
+          <p>When blending Scotch bonnet peppers, use gloves. The capsaicin oil is extremely potent and will linger on your hands for hours, causing burning if you touch your eyes or face.</p>
+        </div>
+        <h3>Cameroon Pepper</h3>
+        <p>Sun-dried and smoked African bird's eye chillies, ground into a coarse, slightly oily powder. Unlike Scotch bonnet, which delivers a clean, immediate heat, Cameroon pepper contributes a slower, smokier heat with an earthy depth. It is particularly valued in pepper soup blends and as a dry rub for grilled meats.</p>
+        <h3>Tatashe (Red Bell Pepper)</h3>
+        <p>While not hot, the large, sweet tatashe pepper is a critical component of many West African sauces and is always included in the blended tomato base for Jollof rice. It adds body, sweetness, and a deep red colour that enriches the final dish.</p>
+        <h3>Bawa (Long Red Pepper)</h3>
+        <p>A long, mild-to-medium red chilli used extensively in Northern Nigerian cooking. Less fruity than Scotch bonnet, it contributes a straightforward, clean heat that is ideal for dishes where the pepper is not meant to dominate.</p>
+      </div>
+
+      <!-- Long-form: Yam -->
+      <div class="long-article" id="article-yam">
+        <h2>The Yam and the Culture: Why This Tuber Is So Much More Than Food</h2>
+        <p>To understand the yam in West Africa — particularly in Igbo culture — is to understand that food and identity are inseparable. The yam is not simply a crop. It is a symbol of prosperity, masculine pride, and community solidarity that has shaped social structures and cultural calendars for centuries.</p>
+        <h3>The New Yam Festival (Iri Ji)</h3>
+        <p>The Iri Ji festival, held annually at the end of the farming season, is one of the most significant cultural events in Igboland. No community member may eat from the new harvest until the festival has been performed — the first yams are offered to the gods and ancestors before being consumed by the community's chief and elders. It is a profound expression of gratitude and spiritual connection to the land.</p>
+        <div class="pull-quote"><p>"A man who grows yam is a man of substance. The number of yam barns a man owns is a measure of his wealth and standing in the community."</p></div>
+        <h3>Varieties and Uses</h3>
+        <p>There are hundreds of yam varieties grown across West Africa, but the most prized is the white yam (<em>Dioscorea rotundata</em>), which is considered best for pounded yam due to its smooth, elastic texture when processed. Yellow yam is preferred for boiling and frying, while water yam has a softer, wetter texture and is often used in yam porridge.</p>
+        <ul>
+          <li><strong>Pounded yam</strong> — Boiled and pounded in a mortar until smooth and elastic. The gold standard of fufu.</li>
+          <li><strong>Asaro (yam porridge)</strong> — Yam cubes cooked in a spiced tomato and palm oil sauce until thick and creamy.</li>
+          <li><strong>Fried yam</strong> — Sliced and deep-fried until golden and crispy. A beloved street food served with pepper sauce.</li>
+          <li><strong>Yamarita</strong> — Yam coated in egg and flour, then fried. A popular restaurant and home-cooking favourite.</li>
+        </ul>
+      </div>
+
+      <!-- Long-form: Pantry guide -->
+      <div class="long-article" id="article-pantry">
+        <h2>Building a West African Pantry: The 15 Ingredients You Should Always Have</h2>
+        <p>One of the most common barriers for home cooks approaching West African cuisine for the first time is uncertainty about ingredients — where to find them, how to store them, and which ones are truly essential. The good news is that most West African cooking relies on a surprisingly manageable core pantry. Stock these 15 items and you will be able to cook dozens of authentic dishes.</p>
+        <h3>The Non-Negotiables</h3>
+        <ul>
+          <li><strong>Palm oil</strong> — Always unrefined red palm oil. The foundation of most soups and stews.</li>
+          <li><strong>Scotch bonnet peppers</strong> — Fresh or frozen. The heat and fruity flavour are irreplaceable.</li>
+          <li><strong>Dried crayfish</strong> — Ground or whole. Adds umami depth to virtually every savoury dish.</li>
+          <li><strong>Iru or ogiri</strong> — A small supply of either fermented condiment elevates soups dramatically.</li>
+          <li><strong>Stockfish</strong> — Pre-soaked and stored frozen once rehydrated. Adds extraordinary richness.</li>
+        </ul>
+        <h3>The Spice Shelf</h3>
+        <ul>
+          <li><strong>Ehuru (African nutmeg)</strong> — Toast and grind as needed. Essential for many Igbo soups.</li>
+          <li><strong>Grains of paradise (atare)</strong> — Whole pods or pre-ground. A complex, historic West African spice.</li>
+          <li><strong>Cameroon pepper</strong> — Ground, for smoky heat in pepper soups and dry rubs.</li>
+          <li><strong>Selim pepper pods</strong> — Add to pot when making pepper soup for an earthy, woody flavour.</li>
+        </ul>
+        <h3>The Larder</h3>
+        <ul>
+          <li><strong>Egusi (ground melon seeds)</strong> — Buy pre-ground for convenience, or grind whole seeds fresh.</li>
+          <li><strong>Ogbono (ground bush mango seeds)</strong> — For draw soups. Store in an airtight container.</li>
+          <li><strong>Long-grain parboiled rice</strong> — The essential rice for Jollof. Do not substitute basmati.</li>
+          <li><strong>Garri (fermented cassava granules)</strong> — For eba, for soaking as a snack, and for emergencies.</li>
+        </ul>
+        <h3>The Fridge and Freezer</h3>
+        <ul>
+          <li><strong>Tomato paste</strong> — For enriching the tomato base when fresh tomatoes are unavailable.</li>
+          <li><strong>Frozen ugu or bitterleaf</strong> — Pre-washed and frozen, they are just as good as fresh and ready to cook instantly.</li>
+        </ul>
+        <div class="pull-quote"><p>"A well-stocked West African pantry is not about exotic rarity — it is about depth. Each ingredient earns its place by doing something no other ingredient can do."</p></div>
+        <p>Most of these ingredients are available in African food stores and increasingly in mainstream supermarkets in major cities. Many can also be ordered online. Once you have them, they keep well — dried crayfish, egusi, and stockfish can last many months stored correctly.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Chefs Zen</a>
+          <p>Your guide to the rich and vibrant world of West African cuisine, chefs, and culinary heritage.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="chefs.html">Chefs</a>
+          <a href="dishes.html">Dishes</a>
+          <a href="ingredients.html">Ingredients</a>
+        </div>
+        <div class="footer-col">
+          <h5>About</h5>
+          <a href="#">About Chefs Zen</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Chefs Zen &mdash; Created by Adenaike Victor</p>
+        <a href="#" class="back-to-top">&#8593; Back to top</a>
+        <p>Celebrating West African Cuisine</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', function() {
+      document.getElementById('main-nav').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
